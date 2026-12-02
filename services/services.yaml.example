@@ -48,6 +48,22 @@ services:
       keychain-account: keys/kanban-ntfy-notifier/keychain-account
       keychain-service: keys/kanban-ntfy-notifier/keychain-service
 
+  gateway-watch:
+    launchd: true
+    interpreter: python
+    payload: watch.py
+    keep_alive: false
+    run_at_load: true
+    start_interval: 300
+    env:
+      GATEWAY_LABEL: "ai.hermes.gateway-private"
+      GATEWAY_DOWN_AFTER: "600"
+    keys:                       # same values as kanban-ntfy-notifier: no new secrets
+      server: keys/gateway-watch/server
+      topic: keys/gateway-watch/topic
+      keychain-account: keys/gateway-watch/keychain-account
+      keychain-service: keys/gateway-watch/keychain-service
+
   composio-gmail-mcp:
     launchd: false              # a wiring tool, run by hand: wire.py --profile <name>
     payload: wire.py
